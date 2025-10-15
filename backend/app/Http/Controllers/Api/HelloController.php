@@ -16,7 +16,7 @@ class HelloController extends Controller
         ]);
     }
 
-    public function show($id)
+    public function show(string $id)
     {
         return response()->json([
             'message' => 'Item details',

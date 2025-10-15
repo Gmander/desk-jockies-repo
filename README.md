@@ -89,7 +89,14 @@ desk-jockies-repo/
    npm install
    ```
 
-3. Start the development server:
+3. Configure environment variables (optional):
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` to change the API URL if your backend runs on a different port.
+
+4. Start the development server:
    ```bash
    npm run dev
    ```
@@ -145,11 +152,14 @@ cd frontend
 npm run build
 ```
 
+Configure the API URL by copying `.env.example` to `.env` and updating `VITE_API_URL` with your production backend URL.
+
 ### Backend
 Ensure your environment is properly configured for production:
 - Set `APP_ENV=production` in `.env`
 - Set `APP_DEBUG=false`
 - Configure your production database
+- **Update CORS settings** in `config/cors.php` to restrict `allowed_origins` to your frontend domain (currently set to `*` for development)
 - Run `php artisan config:cache`
 - Run `php artisan route:cache`
 

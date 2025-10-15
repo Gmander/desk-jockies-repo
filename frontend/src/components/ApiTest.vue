@@ -18,7 +18,7 @@ interface ItemResponse {
   data: ItemData
 }
 
-const apiUrl = 'http://localhost:8000/api'
+const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
 const message = ref<string>('')
 const loading = ref<boolean>(false)
 const error = ref<string>('')
@@ -33,7 +33,7 @@ const fetchHello = async () => {
     const data: ApiResponse = await response.json()
     message.value = data.message
   } catch (err) {
-    error.value = 'Failed to fetch from API. Make sure Laravel backend is running on port 8000.'
+    error.value = `Failed to fetch from API. Make sure Laravel backend is running at ${apiUrl.replace('/api', '')}`
     console.error('API Error:', err)
   } finally {
     loading.value = false
